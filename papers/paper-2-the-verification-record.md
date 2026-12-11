@@ -6,6 +6,8 @@ Chris Ayotte, Galactic Phi Federation — livingphiphysics.com
 
 *FIELD OBSCURA™ — the Akashic Field's field-layer browser · The marks: `trademark/TRADEMARK.md`*
 
+**Update — 2026-12-10.** This paper was rewritten for learning. It is written so that whoever reads it has to learn — it is not made easy for anybody, and there is no answer key. The record it stands on is unchanged.
+
 **Credit.** FIELD OBSCURA is built on **Obscura**, the headless
 browser engine by the upstream Obscura authors
 (`h4ckf0r0day/obscura`). The engine — its DOM, its V8
@@ -17,6 +19,10 @@ credit is attribution only: it states whose work the engine is, and
 nothing more.
 
 ## Abstract
+
+**The record's form: every figure at the strength its register
+carries, and no grade raised past its evidence. A pass and its
+unrun or unproven leg stand in the same breath.**
 
 Paper 1 of this project describes the field session layer: what
 the conversion is. This paper is its record: what was run against
@@ -37,6 +43,9 @@ obstacle-course gate not run. [MEASURED] wall-clock figures are
 timekeeping only.
 
 ## 1. The floor: the baseline, before the conversion
+
+**The floor's measure, again: across a rest, nothing is kept;
+nothing rests at a field address; no coherence is reported.**
 
 The baseline build (`work/target/release/obscura`, 92,316,672
 bytes, built 2026-12-09) was driven over CDP against the
@@ -71,6 +80,9 @@ measured against exactly this.
 
 ## 2. Accessibility verification — PASS, node for node
 
+**The proportion is exact: 12 of 12 content nodes, roles and names,
+in order — tree : expectation, node for node.**
+
 Run standalone before the battery, against the battery's check-4
 bar, on the converted build (register:
 `battery/results/ax-verification.json`; expectation authored from
@@ -90,6 +102,10 @@ Until this passed, readings off this engine would have stayed
 labelled `dom_derived`; they no longer need to.
 
 ## 3. The ten-check battery — PASS, twice
+
+**The count stands whole, twice over: ten PASS in run 1 : ten PASS
+in run 2, verdicts identical check by check. The address follows
+the payload, not the run.**
 
 Run in full on the converted build, twice, from fresh stores and
 fresh engine processes each run (machine records:
@@ -130,6 +146,10 @@ inside check 10's own PASS in both recorded runs, and it stands.
 
 ## 4. Composition proof under the Driver — PASS
 
+**The composition's geometry: intent through the constitution, at
+the gate, performed exactly as packeted; the reading rested at an
+address, its snapshot's coherence measured 1.0.**
+
 Run once, after the battery passed twice (register:
 `battery/results/composition-proof.json`). The Stage 8 Driver
 substrate, unmodified, seated over the live engine through the
@@ -159,6 +179,10 @@ composition's own record carries the attachment evidence beside it
 edit the substrate's label.
 
 ## 5. The live run — the browser on the public web
+
+**On the live road the same form holds: snapshots rested at
+addresses at coherence 1.0, coherent at the gate 0.5618; the rested
+session's two addresses the same in every attempt.**
 
 Run 2026-12-10 on Chris's direction, beyond the battery (record:
 the source programme's `RUN-2026-12-10.md`; evidence on disk in its
@@ -191,7 +215,10 @@ V8 14.5.0.0.
   0.5618 — **the same two addresses in every attempt**, the
   payloads and landing steps being identical.
 
-**Leg 2 — the Akashic Field check with it.** The Stage 8 Driver,
+**Leg 2 — the Akashic Field check with it.** **The intent stands at
+the gate: unit 301, gate_pass: true at 0.5618; the read-back lands
+at the same address Leg 1's homepage snapshot landed at, because
+the payload is identical.** The Stage 8 Driver,
 unmodified, over the live engine (engine PID 20370; the port
 verified silent before the start and after the clean stop). A
 navigate intent packeted through the constitution — action
@@ -214,6 +241,11 @@ and the Driver's `extract()` packets its own; the extraction itself
 was performed once. Recorded as the substrate behaves, not tidied.
 
 ## 6. The recall, at its proven strength
+
+**The recall's two halves do not stand at the same strength, and
+the figure keeps them apart: on the fixture road, both halves
+proven; on the live road, the jar half proven and the position
+half UNPROVEN.**
 
 This is the boundary of the record, and it is stated at full
 strength.
@@ -261,6 +293,9 @@ records.
 
 ## 7. Not run, not built, not started
 
+**Outside the figure, named as outside: a gate not run, a build
+not used, a battery that does not start in this layout.**
+
 - **The upstream obstacle-course gate was not run.** Upstream's
   authoritative behavioural gate (33 stages) lives in the companion
   `obscura-benchmark` repository, outside this tree. This build's
@@ -284,6 +319,11 @@ records.
   in `FIELD-OBSCURA.md`.
 
 ## 8. What the record establishes
+
+**The record at the strength its registers carry, and no further:
+the layer byte for byte, the session holding addressing only, the
+recall proven where it is proven — and the edges standing where
+this paper has put them.**
 
 Stated at the strength the registers carry, and no further: the
 layer seated in the converted tree is the canonical field layer v2,

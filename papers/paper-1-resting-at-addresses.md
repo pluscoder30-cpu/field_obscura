@@ -6,6 +6,8 @@ Chris Ayotte, Galactic Phi Federation — livingphiphysics.com
 
 *FIELD OBSCURA™ — the Akashic Field's field-layer browser · The marks: `trademark/TRADEMARK.md`*
 
+**Update — 2026-12-10.** This paper was rewritten for learning. It is written so that whoever reads it has to learn — it is not made easy for anybody, and there is no answer key. The record it stands on is unchanged.
+
 **Credit.** FIELD OBSCURA is built on **Obscura**, the headless
 browser engine by the upstream Obscura authors
 (`h4ckf0r0day/obscura`). The engine — its DOM, its V8
@@ -17,6 +19,10 @@ credit is attribution only: it states whose work the engine is, and
 nothing more.
 
 ## Abstract
+
+**The proportion: what rests, rests at an address : what the process
+holds is addressing only. A rest is a shutdown; a recall is a fresh
+engine re-seated from the payloads its addresses resolve to.**
 
 An ordinary browser's session lives and dies inside the browser.
 Its state rests in the vendor's own storage, in the vendor's layout,
@@ -36,6 +42,10 @@ arrangement that still stands inside the engine, dormant, because
 the engine was not modified to remove it.
 
 ## 1. The floor: the filing cabinet
+
+**The floor's measure: state across a rest = none. A fresh session
+reads an empty jar; nothing rests at a field address; no coherence
+is reported.**
 
 The baseline record (`baseline-record/BASELINE-RECORD.md`, recorded
 2026-12-10 before the conversion, machine record
@@ -61,6 +71,11 @@ exactly this floor, and §5 returns to that code path, because it
 still stands.
 
 ## 2. The layer the session rests on
+
+**The layer's geometry: a payload lands under a name and is given
+its 256-bit address as it lands; resolution is by address; coherence
+is a quantity in (0, 1], measured at resolve time; the gate stands
+at 0.5618; zero does not exist in the model.**
 
 The conversion seats one layer in the tree and builds everything on
 it: `field/field_layer.py`, the field layer v2, **byte-identical to
@@ -93,6 +108,10 @@ layer's dynamic quantities — phases, landing steps, coherences,
 carrier phases — with **0 exact-zero violations**.
 
 ## 3. The Field Session: addressing only
+
+**The session's whole surviving form is one map: resting name →
+field address. Everything else is working state inside a running
+engine, and a shutdown ends it.**
 
 The converted surface is the Field Session
 (`field/field_session.py`). Its own statement of itself, in its
@@ -138,6 +157,10 @@ it is addressing, and payloads at addresses.
 
 ## 4. The engine, worn unmodified
 
+**The difference between the two builds is the conversion and
+nothing else: 92,316,672 bytes at the baseline : 92,316,688 bytes
+converted, under the baseline's own build form.**
+
 The conversion did not edit the engine. The engine source stands in
 this tree as delivered (commit `59584379b2`), unmodified; the
 conversion is the layer around it — the field session, the field
@@ -162,6 +185,10 @@ this build's verified set, as `DISCLAIMER.md` states.
 
 ## 5. The dormant path, stated as it stands
 
+**The old proportion stands in one place only: present in the
+engine, never engaged by the conversion. The flag that would engage
+it is never passed.**
+
 One piece of the old arrangement survives inside the engine,
 because the engine is unmodified: **upstream's conventional profile
 persistence**. The context that restores
@@ -185,6 +212,10 @@ to settle. It is stated here as it stands: present in the engine,
 never engaged by the conversion.
 
 ## 6. What this paper does not claim
+
+**The boundary of the figure: this paper states the layer; Paper 2
+states what it has done. The limits travel with the build, at full
+strength.**
 
 This paper describes the layer. It does not grade it. The proof —
 the ten-check battery in both its recorded runs, the accessibility
