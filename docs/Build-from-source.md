@@ -12,8 +12,8 @@ and linking. For the scoped incremental runtime workflow, see
 ## Build
 
 ```bash
-git clone https://github.com/h4ckf0r0day/obscura.git
-cd obscura
+git clone https://github.com/pluscoder30-cpu/field_obscura.git
+cd field_obscura
 cargo build --release -p obscura-cli --bins --features render
 ```
 

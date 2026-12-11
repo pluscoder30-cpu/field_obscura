@@ -5,6 +5,15 @@ description: Operate and validate Obscura for JavaScript page loading, stealth b
 
 # Obscura
 
+*In this repository the engine stands as FIELD OBSCURA: the
+Obscura engine converted onto field layer v2, its sessions
+resting at field addresses through the `field/` layer. This
+skill operates the engine itself; the converted session path —
+the Field Session and the Driver link — is documented in
+`OPERATORS-MANUAL.md` at the repository root, and the project's
+standing and limits in `README.md`. The engine is the upstream
+Obscura authors' work, credited to them, credit only.*
+
 Use Obscura as a lightweight, stealth-capable Rust headless browser for
 automation. It embeds V8, owns the DOM and rendering pipeline, and exposes
 Chrome DevTools Protocol workflows without launching Chromium. Treat rendering

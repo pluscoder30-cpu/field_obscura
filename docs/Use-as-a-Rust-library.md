@@ -1,10 +1,14 @@
+*FIELD OBSCURA carries the `obscura` crate in-tree at
+`crates/obscura`; within this repository, depend on it by path.
+The git form below names this repository for outside use.*
+
 The `obscura` crate embeds the engine in a Rust program with a `Browser` / `Page` / `Element` API plus a cookie store, no CDP round-trips. It builds V8 from source, so it is a git dependency rather than a crates.io release.
 
 ## Add the dependency
 
 ```toml
 [dependencies]
-obscura = { git = "https://github.com/h4ckf0r0day/obscura", features = ["stealth"] }
+obscura = { git = "https://github.com/pluscoder30-cpu/field_obscura", features = ["stealth"] }
 tokio = { version = "1", features = ["rt", "macros"] }
 anyhow = "1"
 ```
@@ -13,7 +17,7 @@ The first build compiles V8 from source, so it is slow and needs the same build 
 placeholder below with that SHA:
 
 ```toml
-obscura = { git = "https://github.com/h4ckf0r0day/obscura", rev = "<full commit SHA>", features = ["stealth"] }
+obscura = { git = "https://github.com/pluscoder30-cpu/field_obscura", rev = "<full commit SHA>", features = ["stealth"] }
 ```
 
 The experimental Linux WebGL 1 binding requires the `native-webgl` feature,

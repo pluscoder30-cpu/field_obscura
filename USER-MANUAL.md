@@ -107,8 +107,8 @@ ask which one it is:
   `run2.json`; the accessibility verification:
   `battery/results/ax-verification.json`; the composition proof:
   `battery/results/composition-proof.json`.
-- Which license file is which, and what is used inside:
-  `NOTICE.md`. The mark: `trademark/TRADEMARK.md`.
+- What is used inside, the credit, and the one license:
+  `NOTICE.md` and `LICENSE`. The mark: `trademark/TRADEMARK.md`.
 - Who built this, in what sequence, and the counts:
   `PROVENANCE.md`.
 

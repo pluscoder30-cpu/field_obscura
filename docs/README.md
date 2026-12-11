@@ -1,16 +1,32 @@
-# Obscura documentation
+# FIELD OBSCURA — engine documentation
 
-Official documentation for Obscura, maintained in this repository.
+These documents travelled with the Obscura engine as delivered
+and are carried in this repository, framed for FIELD OBSCURA.
+They describe the engine the conversion carries — its CLI, its
+CDP surface, its guides — as the machine stands in `crates/`,
+unmodified by the conversion. The conversion's own operation —
+the field session, the field store seating, the Driver link —
+is documented in [`OPERATORS-MANUAL.md`](../OPERATORS-MANUAL.md)
+and [`FIELD-OBSCURA.md`](../FIELD-OBSCURA.md), and the project's
+front door is [`README.md`](../README.md).
 
-Obscura is an independent headless browser engine written in Rust. It runs
-JavaScript through V8 and provides a Chrome DevTools Protocol endpoint for
-Puppeteer and Playwright. These docs describe the code on `main`; installed
-release versions may differ.
+The engine — its DOM, its V8 runtime, its CDP server, its
+accessibility surface — is the upstream Obscura authors' work,
+credited to them, credit only (see [`NOTICE.md`](../NOTICE.md)).
+Where a guide names the upstream project's own releases,
+images, or repositories, those are the upstream project's
+distribution points for the unconverted engine, named as
+provenance; FIELD OBSCURA itself is built from this tree (see
+[Build from source](Build-from-source.md)).
 
-Rendering and stealth are both first-class capabilities. Release builds
-support screenshots, scroll-aware layout, activity-driven CDP screencasting,
-and raster PDF export; stealth builds retain all of those surfaces while adding
-the wreq/BoringSSL transport and browser-identity protections.
+The engine runs JavaScript through V8 and provides a Chrome
+DevTools Protocol endpoint for Puppeteer and Playwright.
+Rendering and stealth are both first-class capabilities of the
+engine; note that the build on this project's record was
+compiled without the `render` feature, so the render surface
+carries no verified claim in this build — the standing is
+stated in [`README.md`](../README.md) and
+[`SECURITY.md`](../SECURITY.md).
 
 ## Quickstart
 
@@ -48,8 +64,7 @@ the wreq/BoringSSL transport and browser-identity protections.
 
 ## Links
 
-- Source: https://github.com/h4ckf0r0day/obscura
-- Releases: https://github.com/h4ckf0r0day/obscura/releases
-- Issues: https://github.com/h4ckf0r0day/obscura/issues
+- This repository: https://github.com/pluscoder30-cpu/field_obscura
+- The upstream engine project, credited: https://github.com/h4ckf0r0day/obscura
 
-License: Apache-2.0.
+License: the Dual License — see [`LICENSE`](../LICENSE).

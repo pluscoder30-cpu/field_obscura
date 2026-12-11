@@ -4,33 +4,30 @@
 Ayotte, Galactic Phi Federation (livingphiphysics.com). First use
 and this record: 2026-12-10.
 
-## Which license file is which — read this first
+## The license — one file, read this first
 
-Two license files stand side by side at the root of this tree,
-and they are not the same document:
+One license governs this project, and it stands at **`LICENSE`**
+at the root of this tree: **Chris Ayotte's Dual License**
+(Agreement v4.9, accompanying copy for FIELD OBSCURA). It
+governs the whole project: the conversion, the field seating,
+the surfaces as converted, the checks, the documents, and the
+upgrade record. Read it before any use.
 
-- **`LICENSE`** is the **upstream Obscura project's Apache-2.0
-  license** — the upstream authors' license, travelling with their
-  engine code, exactly as they issued it. It governs the upstream
-  engine as theirs.
-- **`LICENSE-DUAL-LICENSE`** is **Chris Ayotte's Dual License**
-  (Agreement v4.9, accompanying copy for FIELD OBSCURA). It
-  governs this project: the conversion, the field seating, the
-  surfaces as converted, the checks, and the upgrade record.
+No other license stands in this repository. The upstream
+engine's authors are credited below — attribution only. Their
+project's license does not stand here and does not govern any
+part of this work (the author's ruling, 2026-12-10: one project,
+one license). Where any document in this tree says "the Dual
+License", it means `LICENSE`.
 
-Where any document in this tree says "the Dual License", it means
-`LICENSE-DUAL-LICENSE`. Where it says the engine's license, it
-means `LICENSE`.
-
-- **License.** The conversion and this project's own work are
-  under the Dual License — see `LICENSE-DUAL-LICENSE` in this
-  directory. Read it before any use. The upstream engine stands
-  under its own Apache-2.0 license — see `LICENSE`.
+- **License.** The Dual License — see `LICENSE` in this
+  directory.
 - **Trademarks.** "FIELD OBSCURA" is a trademark of Chris Ayotte /
   Galactic Phi Federation, asserted by use — see
   `trademark/TRADEMARK.md`. ™ is a claim by use, not a
   registration; the registered-trademark symbol is neither used
-  nor implied. No emblem has been issued for this project.
+  nor implied. The project's emblem stands at
+  `trademark/field-obscura-emblem.png`.
 - **Reliance.** This project is a conversion and a research
   record. What may be relied on, and what is not claimed, is
   stated in `DISCLAIMER.md`, which governs.
@@ -43,13 +40,13 @@ means `LICENSE`.
 ## Used inside this work
 
 - **The upstream Obscura baseline** — the headless browser engine
-  by the upstream Obscura authors (`h4ckf0r0day/obscura`,
-  Apache-2.0), as delivered at commit `59584379b2`, unmodified by
+  by the upstream Obscura authors (`h4ckf0r0day/obscura`),
+  as delivered at commit `59584379b2`, unmodified by
   the conversion: its DOM, its V8 runtime, its CDP server, its
   accessibility surface. The baseline's authors are credited for
   their work — **credit only**: no partnership, endorsement,
   sponsorship, or affiliation is claimed or implied, in either
-  direction. Its own license stands at `LICENSE`.
+  direction.
 - **The field layer v2** — the Licensor's field layer, seated in
   this tree at `field/field_layer.py`, byte-identical to the
   canonical layer (md5 `29458ebe5af20dee81f8d09396ff1ad3`), never
@@ -68,8 +65,8 @@ means `LICENSE`.
   substrate's readings carry its own standing self-description;
   the composition's records carry the attachment evidence beside
   it.
-- **Upstream's documentation** — `docs/` is the upstream project's
-  documentation for the unconverted browser, retained with the
-  engine as delivered. It is theirs, and it describes the
-  unconverted browser; the conversion's own operation is
-  documented in `OPERATORS-MANUAL.md`.
+- **The carried engine's documentation** — `docs/` is the
+  documentation that travelled with the engine as delivered,
+  framed for FIELD OBSCURA at `docs/README.md`. It describes the
+  engine the conversion carries; the conversion's own operation
+  is documented in `OPERATORS-MANUAL.md`.

@@ -269,10 +269,11 @@ python3 battery/composition_proof.py <binary> <engine_port> <fixture_port>
   remainders (nextest, the live-road position, the render build,
   the obstacle course) are part of the record, not footnotes to
   be dropped in summary.
-- **Two licenses, kept distinct.** The engine is upstream's under
-  Apache-2.0 (`LICENSE`); the conversion is the author's under
-  the Dual License (`LICENSE-DUAL-LICENSE`). `NOTICE.md` states
-  which file is which; no edit may blur the line.
+- **One license.** This project stands under the author's Dual
+  License (`LICENSE`) — the only license in this tree. The
+  engine is the upstream authors' work, credited in `NOTICE.md`
+  — attribution only; no edit may present a second license as
+  standing here or governing any part of this work.
 - **Dual placement, one set of papers.** This build stands in its
   own repository and inside the AKASHIC FIELD™ repository. Any
   document created or repaired for this project is carried into

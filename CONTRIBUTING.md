@@ -1,36 +1,65 @@
-# Contributing to Obscura
+# Contributing to FIELD OBSCURA
 
-Thanks for your interest in Obscura. This guide covers how to build, test, and
-submit changes. For the deeper, non-obvious engine details (architecture,
-gotchas, robustness invariants), read [AGENTS.md](AGENTS.md) first; this file
-does not repeat it.
+FIELD OBSCURA is Chris Ayotte's project: the Obscura headless
+browser engine, converted onto field layer v2 so that what a
+session rests — snapshots, cookies, session state — rests at
+addresses in the field store, and the session holds addressing
+only. The engine is the upstream Obscura authors' work, as
+delivered, unmodified by the conversion, and credited to them —
+credit only (see `NOTICE.md`). The conversion is the `field/`
+layer, the battery in `battery/`, and this project's documents.
 
-## Code of conduct
+For the deeper, non-obvious details (architecture, gotchas,
+robustness invariants), read [AGENTS.md](AGENTS.md) first; this
+file does not repeat it.
 
-Be respectful and constructive. We want Obscura to be a welcoming project, so
-keep discussion focused on the work and assume good faith. Harassment or abuse
-is not tolerated.
+## The terms contributions are received under
+
+This project stands under one license: the Dual License at
+[LICENSE](LICENSE) (Agreement v4.9, the accompanying copy for
+FIELD OBSCURA). **By contributing, you agree that your
+contribution is received under the Dual License's terms**, the
+same terms that govern the project itself. Read the license
+before you contribute. There is no second license in this
+repository, and no contribution changes that.
+
+## Where work belongs
+
+- **The conversion** — `field/` (the field session, the field
+  store seating, the snapshot surfaces, the CDP client, the
+  Driver link), `battery/` (the ten-check battery and its
+  fixtures), and the project's documents. This is the project's
+  own work, and it is where contributions land.
+- **The engine** — `crates/` is the upstream engine as
+  delivered (commit `59584379b2`), unmodified by the conversion.
+  Changes proposed to engine behaviour are read against that
+  standing: the conversion was built around the engine as it
+  is, and its record — the baseline behaviour record, the
+  battery — is measured against the unmodified engine.
 
 ## Before you start
 
-For anything beyond a minor documentation fix, **please open an issue first** (or
-comment on an existing one) and say you intend to work on it. This lets us give
-early feedback and avoids two people building the same thing or a PR that does
+For anything beyond a minor documentation fix, **please open an
+issue first** (or comment on an existing one) and say you intend
+to work on it. That lets the author give early feedback and
+avoids two people building the same thing, or a change that does
 not fit the project's direction.
 
-A few notes to keep the project maintainable:
-
-- **Link an issue.** PRs without a linked issue or prior discussion may be
-  closed, except for small doc fixes.
-- **Human oversight required.** AI-assisted contributions are fine, but
-  low-quality or unreviewed agent output will be closed. Understand and test
-  what you submit.
-- New to the codebase? Look for issues labeled `good first issue`.
+- **Link an issue.** Changes without a linked issue or prior
+  discussion may be closed, except for small doc fixes.
+- **Human oversight required.** AI-assisted contributions are
+  fine, but low-quality or unreviewed agent output will be
+  closed. Understand and test what you submit.
+- **Grades are never upgraded.** This project's records state
+  each claim at the strength its evidence carries, remainders
+  named inside the claim. A contribution that strengthens a
+  claim must bring the run that carries it; a summary that
+  drops a named remainder will be sent back.
 
 ## Building
 
-Obscura supports four release configurations. Keep all four building when you
-change feature gates or shared code:
+The engine supports four release configurations. Keep all four
+building when you change feature gates or shared code:
 
 | Configuration | Command |
 | --- | --- |
@@ -38,11 +67,6 @@ change feature gates or shared code:
 | Rendering and stealth | `cargo build --release -p obscura-cli --bins --features render,stealth` |
 | No rendering | `cargo build --release -p obscura-cli --bins --no-default-features` |
 | No rendering, with stealth | `cargo build --release -p obscura-cli --bins --no-default-features --features stealth` |
-
-The standard release archives and Docker image include rendering. The
-`-no-render` release variants keep the smaller DOM, JavaScript, networking,
-CDP, and automation runtime but intentionally omit screenshots, screencast,
-and PDF output.
 
 ```bash
 cargo build --release -p obscura-cli --bins --features render
@@ -58,6 +82,9 @@ cargo build --release -p obscura-cli --bins --features render
   build uses rustls and needs neither CMake nor OpenSSL.
 - If the vendored OpenSSL build hits an AVX-512 assembler error on your host,
   build with `OPENSSL_NO_VENDOR=1`.
+- The build on this project's own record was compiled without
+  the `render` feature, in the baseline's build form; see
+  `UPGRADE-REPORT.md` for the record as it stands.
 
 ## Testing
 
@@ -68,87 +95,53 @@ cargo nextest run --release --features render -p <crate>
 cargo nextest run --release --features render --no-fail-fast
 ```
 
-If you changed shared DOM, JavaScript, CDP, CLI, or feature-gated code, also
-run the affected tests without rendering and build the no-render variant. A
-render-only request made through a no-render binary must return a clear
-unsupported error rather than panic or silently produce an invalid result.
-
 `cargo test` runs the whole test binary in one process, but the engine holds a
 single V8 isolate per process, so the runtime tests fail under it. `nextest`
 runs each test in its own process, which is the only supported way.
 
-The authoritative behavioral gate is the **obstacle course** in the companion
-repo [`obscura-benchmark`](https://github.com/h4ckf0r0day/obscura-benchmark)
-(33 capability and speed stages, must stay 33/33):
+This build's gate is its own **ten-check battery** (`battery/`),
+with the accessibility verification and the composition proof
+under the Driver — PASS in both recorded runs, check 10's
+nextest leg NOT RUN, named inside the PASS. The battery runs
+within the Akashic Field tree; in this standalone layout it
+does not start, as `README.md` states in the open. Upstream's
+obstacle course (in the companion `obscura-benchmark`
+repository) was not run on this build, and no claim here rests
+on it.
 
-```bash
-OBSCURA_BIN=./target/release/obscura python3 obstacle-course/run.py --runs 1 --warmup 0
-```
-
-It serves local fixtures, so it is deterministic and offline.
+For conversion changes, say which battery checks the change
+touches and at what strength their evidence stands.
 
 ## Rendering changes
 
-The native renderer is shared by every capture surface:
-
-- CLI `fetch --screenshot` (`-s`), including viewport and full-page captures.
-- CDP `Page.captureScreenshot`, `Page.startScreencast`,
-  `Page.stopScreencast`, and `Page.printToPDF`.
-- Puppeteer and Playwright screenshot and PDF calls made through CDP.
-- MCP `browser_screenshot` and `browser_pdf`.
-
-It currently covers block, inline, flex, grid, table, float, positioned,
-overflow, and transformed layout, plus text, images, SVG, canvas, backgrounds,
-borders, animation, fixed and sticky elements, and screen and print output.
-This is an independent engine, not Chromium, so long-tail CSS, media,
-compositor behavior, and platform font rasterization can still differ. Fix the
-underlying layout or paint rule instead of adding site-specific behavior.
-
-For layout, style, paint, image, animation, viewport, scrolling, or pagination
-changes:
-
-1. Add or update a small deterministic fixture in `render-repros/` that
-   isolates the behavior.
-2. Build the render binary, then run `render-repros/run.sh`. This captures each
-   fixture in Obscura and Chromium and runs the structural checks.
-3. Run `render-repros/representative-suite/run.sh <new-output-dir>` at the top
-   of the configured pages, then run it again with `bottom` as the second
-   argument. The output directory must not already exist.
-4. Exercise the affected public surface, not just the renderer internally. In
-   particular, cover clipped and full-page screenshots, viewport size and
-   device-pixel ratio, and a scrolled page when geometry is involved.
-5. If lifecycle or animation scheduling changed, verify screencast frame
-   delivery and acknowledgment. If print layout changed, verify PDF page size,
-   margins, backgrounds, page ranges, and stream output where relevant.
-6. Compare old and new revisions with identical release builds, fixtures,
-   viewport, device-pixel ratio, fonts, network state, settle time, scroll
-   position, and capture options. Confirm resources loaded successfully before
-   interpreting image differences.
-
-Pixel deltas are useful tripwires, but they are not a fidelity score by
-themselves. Include the focused repro, before and after images, structural
-metrics, and any remaining expected difference in the PR. Rendering work must
-also preserve non-render automation behavior and the no-render build.
+The native renderer is shared by every capture surface (CLI
+`fetch --screenshot`, CDP screenshot/screencast/PDF, Puppeteer
+and Playwright calls through CDP, MCP `browser_screenshot` and
+`browser_pdf`). This is an independent engine, not Chromium, so
+long-tail CSS, media, compositor behaviour, and platform font
+rasterization can still differ. Fix the underlying layout or
+paint rule instead of adding site-specific behaviour. The full
+rendering-verification method stands in [AGENTS.md](AGENTS.md);
+note that the render surface is **unverified in this build** —
+the recorded build carries no `render` feature — so rendering
+claims are stated at that strength here.
 
 ## Before you open a PR
-
-For any code change:
 
 1. `cargo nextest run --release --features render` passes for the crates you touched.
 2. The full render-feature nextest command above passes.
 3. `CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 cargo build --release -p obscura-cli --bins --features render` compiles clean.
-4. The obstacle course still reports **33/33**.
-5. **Performance is a hard constraint.** Obscura is roughly 12x faster and uses
+4. **Performance is a hard constraint.** The engine is roughly 12x faster and uses
    about 6x less memory than headless Chrome on framework pages. Keep native
    Rust fast paths and add a JS fallback only for real spec edge cases. If your
    change could affect performance, benchmark old and new revisions interleaved
    with identical release builds, fixtures, networks, viewport, settle policy,
    and capture path. Report a distribution and memory use; the noise floor is
    about plus or minus 10%.
-6. For rendering changes, complete the rendering checks above. For shared or
-   feature-gated changes, also build and test without the `render` feature.
-7. For stealth changes, re-test with `--stealth`. A non-stealth binary does not
+5. For shared or feature-gated changes, also build and test without the `render` feature.
+6. For stealth changes, re-test with `--stealth`. A non-stealth binary does not
    exercise the `wreq` path.
+7. For conversion changes, name the battery checks touched, as above.
 
 Keep ops panic-safe: a panic in an op must degrade to a null result, never
 unwind into V8's FFI frame. Do not remove the robustness guards described in
@@ -160,8 +153,8 @@ edit. Comments should explain non-obvious "why", not restate the code.
 
 ## Commit messages
 
-Keep them short and factual: what changed and why. We use a lightweight
-`type(scope): summary` style, matching the existing history:
+Keep them short and factual: what changed and why. A lightweight
+`type(scope): summary` style matches the project's history:
 
 ```
 fix(cdp): honor text selection on Backspace and typing
@@ -173,14 +166,14 @@ Fixes #316.
 ```
 
 - `type` is one of `fix`, `feat`, `docs`, `test`, `perf`, `chore`. The `scope`
-  is optional and lowercase (for example `cdp`, `js`, `net`, `stealth`, `cli`).
+  is optional and lowercase (for example `cdp`, `js`, `net`, `stealth`, `cli`, `field`).
 - No em dashes. Use commas, periods, or restructure the sentence.
 - No AI-generated filler ("This commit improves...", "As an AI...").
 - Do not add `Co-Authored-By` lines or list yourself as a co-author.
 
 ## Pull requests
 
-- All submissions are reviewed; a maintainer merges after approval.
+- All submissions are reviewed; the author merges after approval.
 - Keep the diff small and readable. One logical change per PR. Split large
   contributions into several PRs.
 - Reference the issue the PR closes, and say how you verified it (the test or
@@ -190,9 +183,10 @@ Fixes #316.
 
 Open an issue with enough detail to reproduce:
 
-- The obscura version or commit, plus OS and architecture.
+- The version or commit, plus OS and architecture.
 - The build configuration: render, render and stealth, no-render, or no-render
   and stealth.
+- Whether the converted session path (`field/`) or the engine directly was running.
 - A repro: a URL, an `--eval` snippet, or a short CDP sequence.
 - What you expected and what actually happened.
 - If it is a rendering or compatibility issue, whether headless Chrome behaves
@@ -206,20 +200,15 @@ Multi-statement `--eval` that starts with `const` returns `null` (V8 gives
 `(function(){ ...; return result; })()`.
 
 **Security issues:** do not open a public issue. See [SECURITY.md](SECURITY.md)
-for private reporting.
+for private reporting — to this project's author, not to the
+upstream project.
 
 ## Scope and direction
 
-Obscura targets web scraping and AI-agent automation, and is heading toward a
-hosted cloud scraping service. The priorities are real-world render success and
-robustness (no crashes or hangs). Conformance and new Web APIs are welcome when
-they do not regress performance or stability.
-
-The stealth features are privacy-first anti-fingerprinting: they present a
-normal, consistent browser identity so ordinary automation is not singled out.
+FIELD OBSCURA's direction is the field layer: the session
+resting at field addresses, the Driver's road in, the record
+kept at the strength its evidence carries. The engine targets
+web scraping and AI-agent automation. The stealth features are
+privacy-first anti-fingerprinting: they present a normal,
+consistent browser identity so ordinary automation is not singled out.
 Contributions that add detection-evasion for abusive purposes are out of scope.
-
-## License
-
-By contributing, you agree that your contributions are licensed under the
-[Apache License 2.0](LICENSE), the same license as the project.

@@ -7,13 +7,14 @@ the Obscura agent browser, converted so that everything it
 rests — snapshots, cookies, session state — rests at addresses
 in the field layer (v2), and the session itself holds
 addressing only. The marks: `trademark/TRADEMARK.md`. Before
-relying on anything here, read `DISCLAIMER.md`. For which
-license file is which: `NOTICE.md`. For running it:
+relying on anything here, read `DISCLAIMER.md`. For what is
+used inside, and the one license that governs this project:
+`NOTICE.md` and `LICENSE`. For running it:
 `OPERATORS-MANUAL.md`; for reading it: `USER-MANUAL.md`.
 
 **Credit.** FIELD OBSCURA is built on **Obscura**, the headless
 browser engine by the upstream Obscura authors
-(`h4ckf0r0day/obscura`, Apache-2.0). The engine — its DOM, its V8
+(`h4ckf0r0day/obscura`). The engine — its DOM, its V8
 runtime, its CDP server, its accessibility surface — is their work,
 and it is credited to them. The field-layer conversion (the `field/`
 layer in this tree: the field session, the field store seating, the
@@ -127,16 +128,28 @@ FIELD-OBSCURA/
                             paper-2-the-verification-record.md —
                             "The Verification Record: What Was
                             Run, What It Showed, What It Did Not"
-    NOTICE.md               which license file is which, and
-                            what is used inside
+    README.md               the project's own front door
+    NOTICE.md               what is used inside, the credit,
+                            and the one license
     DISCLAIMER.md           what may be relied on
+    SECURITY.md             this project's security policy
     OPERATORS-MANUAL.md     running the conversion
     USER-MANUAL.md          reading its record
     PROVENANCE.md           authorship
+    AGENTS.md               guidance for agents and contributors
+                            working in this tree
+    CONTRIBUTING.md         how contributions are received —
+                            under the Dual License
+    docs/                   the carried engine's documentation,
+                            framed for FIELD OBSCURA at
+                            docs/README.md
     trademark/TRADEMARK.md  the marks
-    LICENSE                 upstream's Apache-2.0 — theirs
-    LICENSE-DUAL-LICENSE    Chris's Dual License, for this
-                            project
+    trademark/field-obscura-emblem.png
+                            the project's emblem
+    LICENSE                 the Dual License (Agreement v4.9,
+                            accompanying copy for FIELD
+                            OBSCURA) — the one license of
+                            this project
 
 The same build stands in two places:
     field_obscura                   this repository

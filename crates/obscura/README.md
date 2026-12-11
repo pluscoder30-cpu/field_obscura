@@ -1,6 +1,12 @@
 # obscura
 
-Embeddable Rust API for the [Obscura](https://github.com/h4ckf0r0day/obscura)
+The embeddable Rust API crate of the Obscura engine, carried
+in-tree by FIELD OBSCURA (see the repository root). The engine
+is the upstream Obscura authors' work, credited to them —
+credit only; this crate stands in this tree as delivered,
+unmodified by the conversion.
+
+Embeddable Rust API for the Obscura
 headless browser. Drive a real V8 + DOM browser (`Browser`, `Page`, `Element`,
 `CookieStore`) directly from Rust, without CDP round-trips. Ordinary pages run
 in-process; the opt-in WebGL preview starts a sandboxed helper when used.
@@ -16,7 +22,7 @@ follow the [helper and runtime setup](../../docs/WebGL-preview.md).
 
 ```toml
 [dependencies]
-obscura = { git = "https://github.com/h4ckf0r0day/obscura", features = ["api"] }
+obscura = { git = "https://github.com/pluscoder30-cpu/field_obscura", features = ["api"] }
 tokio = { version = "1", features = ["rt", "macros"] }
 anyhow = "1"
 ```

@@ -8,7 +8,7 @@ Chris Ayotte, Galactic Phi Federation — livingphiphysics.com
 
 **Credit.** FIELD OBSCURA is built on **Obscura**, the headless
 browser engine by the upstream Obscura authors
-(`h4ckf0r0day/obscura`, Apache-2.0). The engine — its DOM, its V8
+(`h4ckf0r0day/obscura`). The engine — its DOM, its V8
 runtime, its CDP server, its accessibility surface — is their work,
 and it is credited to them. The field-layer conversion (the `field/`
 layer in this tree: the field session, the field store seating, the

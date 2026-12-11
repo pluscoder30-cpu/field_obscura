@@ -116,10 +116,10 @@ the record.
 
 The conversion, the name, and this project's own documents are
 Chris Ayotte's, of the Galactic Phi Federation, under the
-project's Dual License — `LICENSE-DUAL-LICENSE`. The engine is
-the upstream Obscura authors' work under Apache-2.0 — `LICENSE`
-— credited to them, credit only (see `NOTICE.md` for which
-license file is which). The name FIELD OBSCURA is a trademark
+project's Dual License — `LICENSE`, the one license that
+stands in this repository. The engine is the upstream Obscura
+authors' work, credited to them, credit only (see `NOTICE.md`).
+The name FIELD OBSCURA is a trademark
 asserted by use (`trademark/TRADEMARK.md`); nothing here or
 there is a registration, a certification, or an approval by any
 body. If any statement in this project conflicts with this

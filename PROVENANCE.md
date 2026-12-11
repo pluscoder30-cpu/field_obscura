@@ -13,15 +13,15 @@ repository — dual placement, ruled by the author 2026-12-10.
 documents:** Chris Ayotte
 **Of:** the Galactic Phi Federation — livingphiphysics.com
 **The engine:** Obscura, by the upstream Obscura authors
-(`h4ckf0r0day/obscura`), Apache-2.0 — credited to them, credit
+(`h4ckf0r0day/obscura`) — credited to them, credit
 only; no partnership, endorsement, sponsorship, or affiliation
 is claimed or implied, in either direction.
-**License:** the author's Dual License, as adapted in this
-project's `LICENSE-DUAL-LICENSE` (the five work-identification
+**License:** the author's Dual License, at this project's
+`LICENSE` (the five work-identification
 passages name FIELD OBSCURA; verified by diff against the master
-copy — exactly the five passages, no other line moved). The
-engine's own Apache-2.0 license stands at `LICENSE`. `NOTICE.md`
-states which file is which.
+copy — exactly the five passages, no other line moved). One
+license stands in this repository; `NOTICE.md` states the
+credit and the license.
 
 ## The build — 2026-12-10, in sequence
 
@@ -93,10 +93,14 @@ and the record was kept at each step. The build's own account is
    `OPERATORS-MANUAL.md`, `USER-MANUAL.md`, this file). The
    standalone battery item was **ruled by the author the same
    day: documented, not fixed** — the full statement stands in
-   `FIELD-OBSCURA.md`. Two items stand open on the author's
-   ruling, recorded in the staging record: the front-door
-   settlement, and the dormant upstream persistence path's
-   presentation.
+   `FIELD-OBSCURA.md`. The front-door item stood open at this
+   record's first writing and was **settled by the author's
+   ruling later on 2026-12-10**: the project's own README at
+   the front door, one license at `LICENSE`, the project's own
+   security policy, and the carried documents reframed — the
+   rework is recorded in the staging record (`READINESS.md`).
+   The dormant upstream persistence path's presentation stands
+   as documented in `README.md` and `FIELD-OBSCURA.md`.
 
 ## The counts, as they stand
 

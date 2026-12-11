@@ -15,7 +15,7 @@ original's name kept, with Field set before it, as with FIELD
 LOOM. The baseline keeps the plain name Obscura.
 
 **Credit.** The engine is **Obscura**, by the upstream Obscura
-authors (`h4ckf0r0day/obscura`, Apache-2.0) — the DOM, the V8
+authors (`h4ckf0r0day/obscura`) — the DOM, the V8
 runtime, the CDP server, and the accessibility surface are their
 work, credited to them. The field-layer conversion and the name
 FIELD OBSCURA are Chris Ayotte's. This is attribution only, and
@@ -181,6 +181,12 @@ The FIELD OBSCURA package is the self-contained directory
   release files (sha256 `0f521720…`). The upstream engine's own
   Apache-2.0 `LICENSE` stands untouched at the tree root beside
   it — theirs, travelling with their code.
+  *(Settled later on 2026-12-10, on the author's ruling: one
+  project, one license. The Apache file was removed, the Dual
+  License stands alone at `LICENSE`, and the project's
+  documents were reworked to match. The inventory above is the
+  run's record as it stood when this report was written; the
+  settled state is stated in `NOTICE.md`.)*
 - `trademark/TRADEMARK.md` — the trademark notice: FIELD OBSCURA™
   and what is used inside the build, including the upstream
   Obscura baseline under credit-only attribution (sha256

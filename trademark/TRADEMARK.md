@@ -89,6 +89,6 @@ outputs, including:
   descriptive and remain free for anyone's descriptive use; the
   mark is the name as a whole.
 - Use of the mark in the work itself is governed by the project's
-  Dual License (`LICENSE-DUAL-LICENSE`) as it applies to the Work; the mark
+  Dual License (`LICENSE`) as it applies to the Work; the mark
   identifies the owner's work and is not licensed away by the
   document license.

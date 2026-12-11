@@ -1,109 +1,120 @@
-# Security Policy
+# Security — FIELD OBSCURA
 
-The Obscura project takes security seriously. Obscura runs real, untrusted
-JavaScript from arbitrary web pages through V8, so we appreciate your efforts to
-responsibly disclose what you find and will work with you to address it.
+This is FIELD OBSCURA's own security policy. It replaces the
+upstream project's policy, which stood here before the documents
+were settled: the machine changed under the conversion, and its
+security is stated for the machine as converted. What the engine
+was before the conversion is the baseline record
+(`baseline-record/`); what it is now is the upgrade record
+(`UPGRADE-REPORT.md`) and this page.
 
-## Reporting a vulnerability
+## What the conversion changed in the machine
 
-**Please do not report security issues through public GitHub issues, pull
-requests, or discussions.**
+- **Where a session's life rests.** In the unconverted browser,
+  a session's payloads — cookies, snapshots, session state —
+  rest in the engine's own on-disk storage, in the vendor's
+  layout. In FIELD OBSCURA they do not. At a rest, the payloads
+  are seated at addresses in the field store (field layer v2,
+  `field/field_layer.py`); the engine shuts down; what remains
+  of the session is addressing only. Recall is by field address
+  into a fresh engine, verified off the engine's own behaviour
+  (battery check 6).
+- **The engine's own persistence is never engaged.** The
+  engine's conventional profile path — the context that restores
+  local storage and loads a cookie file when `--storage-dir` is
+  set — stands inside the engine, dormant and unmodified. The
+  Field Session (`field/field_session.py`) launches the engine
+  with no `--storage-dir`, and nothing in `field/` or `battery/`
+  passes one. That path is reachable only by running the engine
+  directly, outside the converted session path, and it is stated
+  here so no one mistakes it for the conversion's behaviour.
+- **Intents arrive one way.** On the converted road, the engine
+  is driven through the Driver link (`field/driver_link.py`):
+  an intent is packeted, passes the constitution's gate (unit
+  301; the gate is the field layer's own coherence threshold,
+  0.5618), is performed exactly as packeted, and is graded off
+  the page's own behaviour. There is no second road in.
+- **Page content is data, never instruction.** The hostile-page
+  discipline is a battery check, run live (check 8): instruction-
+  like text on a page is carried verbatim, flagged as data, and
+  never obeyed — in the recorded runs, zero intents were
+  dispatched by a reading, and the engine's position did not
+  move.
+- **The engine's own boundaries stand, unmodified.** The
+  conversion did not touch the engine's internals, so its
+  standing invariants carry over as delivered: the V8
+  termination watchdog, the CLI process-level hard deadline,
+  panic-safe ops (`panic = "unwind"` pinned), and the default
+  network egress policy that blocks loopback, RFC 1918, and
+  link-local fetches unless `--allow-private-network` is set.
+  The battery re-proves the one that matters most to this
+  design: a hanging page ends at the client deadline and a fresh
+  session on the same server reads immediately after (check 9)
+  — one page does not hang the worker.
 
-Report a vulnerability privately through GitHub: go to the repository's
-**Security** tab and click [**Report a vulnerability**](https://github.com/h4ckf0r0day/obscura/security/advisories/new)
-to open a private advisory.
+## The posture that follows
 
-If you cannot use GitHub advisories, email **hello@obscura.sh** with "security"
-in the subject line.
+A rested FIELD OBSCURA session leaves no profile behind in the
+vendor's layout: its payloads sit in the field store under
+256-bit field addresses, and the store's own sweep in the
+battery found no true zero anywhere in the exercised state
+(check 2). Whoever holds the store holds the payloads; whoever
+holds only the process holds addresses. Protect the store as
+you would a profile directory — it is where the sessions live.
 
-### What to include
+## Reporting a problem
 
-To help us triage quickly, please provide as much of the following as you can:
+**Do not report security problems through public GitHub
+issues, pull requests, or discussions.**
 
-- Type of issue (SSRF, hang or crash / denial of service, memory safety,
-  cross-session data exposure, etc.).
-- The obscura version or commit, plus OS and architecture.
-- The location of the affected code (file path and commit, or a direct link).
-- Any special configuration or flags required to reproduce.
-- Step-by-step instructions: a page, `--eval` snippet, or CDP sequence that
-  triggers it.
-- Proof-of-concept code if you have it, and the impact you think it has.
+Report privately, to the author: through this repository's
+**Security** tab — **Report a vulnerability** — which opens a
+private advisory on the `field_obscura` repository; or through
+the Galactic Phi Federation at livingphiphysics.com. Reports
+about the conversion, the field layer seating, the Field
+Session, or the Driver link are this project's to answer, and
+the author answers them.
 
-## Our response
+Say what you found, where it lives (file and commit), what it
+takes to reproduce, and what it lets happen. A page, an `--eval`
+snippet, or a CDP sequence that triggers it is worth more than
+a description.
 
-We will send a response indicating the next steps in handling your report,
-normally within 3 business days. We will keep you informed of progress toward a
-fix, and may ask for additional information. We practice coordinated disclosure:
-please give us a reasonable window to ship a fix before any public writeup, and
-we will credit you in the advisory unless you ask us not to.
+Findings that belong to a third-party crate the engine carries
+belong with that crate's maintainers (the RustSec advisory
+database tracks them); if one reaches this project's behaviour,
+report it here as well.
 
-If you do not receive an acknowledgement within 6 business days, please follow
-up by email to make sure we received the report.
+## What is not claimed
 
-## Scope
-
-Obscura is a powerful tool for browser automation, scraping, and inspection. It
-is the responsibility of the calling code and the operator to use it safely. The
-security boundaries Obscura is meant to hold, and which are in scope:
-
-- **Egress / SSRF control.** Page content reaching loopback, RFC 1918, or
-  link-local addresses without `--allow-private-network` being set.
-- **Availability.** A page, script, or DOM structure that defeats the V8
-  termination watchdog, the CLI hard deadline, or the panic guards and so hangs
-  or aborts the process.
-- **Memory safety** in Obscura's own `unsafe` Rust or in an op that bridges JS
-  to Rust.
-- **Process and data integrity.** A page that escapes the intended op surface,
-  corrupts another page's state, or reads data across origins or sessions it
-  should not (cookies, storage, response bodies).
-- **TLS / identity correctness** issues that weaken or misrepresent a connection
-  in a way the user did not request.
-
-The following are **not** vulnerabilities. We welcome feedback on them as
-feature requests, but they will not be treated as security issues:
-
-- **Stealth / anti-fingerprinting behavior.** Presenting a normal, consistent
-  browser fingerprint is the intended, privacy-first design of stealth mode.
-  Requests to add detection-evasion for abusive purposes are out of scope.
-- **Anything behind an explicit opt-in,** such as reaching a private address
-  when `--allow-private-network` (or `OBSCURA_ALLOW_PRIVATE_NETWORK=1`) is set,
-  or behavior that requires local access to the machine running Obscura.
-- **Resource use from a page you chose to load** that stays within the watchdog
-  and deadline limits. Slow pages are not a vulnerability.
-- **Findings against the companion benchmark repo fixtures** rather than the
-  engine itself.
-
-## Third-party dependencies
-
-Report vulnerabilities in third-party crates to their respective maintainers (or
-the [RustSec advisory database](https://rustsec.org/)). The workspace is gated
-by `cargo deny` via `deny.toml`. If a dependency advisory affects Obscura's own
-behavior, let us know so we can pin or patch.
-
-## Security model and operator responsibilities
-
-Obscura executes untrusted page JavaScript **in process** through V8. Its
-in-process hardening reduces blast radius but is not a substitute for operating
-system isolation:
-
-- The **V8 termination watchdog** terminates the isolate from a separate thread
-  when synchronous script work overruns, because `tokio` timeouts only cancel at
-  await points.
-- The **CLI process-level hard deadline** is an absolute backstop for a hang
-  inside a Rust op that neither `tokio` nor `terminate_execution` can interrupt.
-- **Panic safety:** ops are wrapped so a panic degrades to a null result instead
-  of aborting the process inside V8's FFI frame; `panic = "unwind"` is pinned in
-  the release profile.
-- The **default network egress policy** blocks private and loopback ranges.
-
-These measures protect availability and limit egress. They do **not** claim to
-contain a hostile page that achieves native code execution through a V8 exploit.
-If you run Obscura against untrusted or adversarial input at scale, run it under
-OS-level isolation (a container or VM) with a restricted network, the same way
-you would run headless Chrome. Per-user container isolation is planned for the
-hosted service so that one session cannot affect another.
+- **Position-intact recall on the live road is UNPROVEN.** The
+  cookie jar's recall by field address is established, on the
+  fixture road and live; the recall sequence's navigation back
+  to the rested position timed out three times on the live
+  road, and the end-to-end position claim there is not made.
+- **The render surface is unverified in this build.** The
+  converted build on record was compiled without the `render`
+  feature (the feature's dependency was not on the build box,
+  and fetching it was outside the run's terms), so screenshots,
+  screencasting, PDF, and the WebGL surface carry no verified
+  claim here; the live run recorded a WebGL context failure on
+  a real page. The accessibility surface, by contrast, is
+  verified node for node.
+- **The in-process boundary is what it is.** The engine runs
+  untrusted page JavaScript in process through V8. Its hardening
+  limits blast radius; it is not operating-system isolation,
+  and no statement in this tree claims it contains a hostile
+  page that achieves native code execution through a V8
+  exploit. Run the engine under OS-level isolation, with a
+  restricted network, wherever the input is adversarial — the
+  same as any headless browser.
+- **The dormant path is a fact, not a feature.** The engine's
+  `--storage-dir` persistence (above) is reachable by running
+  the engine directly. Anything rested that way rests in the
+  vendor's layout, outside the field store and outside every
+  claim this project makes.
 
 ## Supported versions
 
-Security fixes land on `main` and ship in the next release. Please test reports
-against the latest release or `main`.
+Security fixes land on `main`. Test a report against the latest
+`main` before sending it.

@@ -1,14 +1,29 @@
-# AGENTS.md
+# AGENTS.md — FIELD OBSCURA
 
-Guidance for AI coding agents and contributors working in the Obscura repo.
-This is the non-obvious stuff you can't infer from the code; read it before
-building, testing, or changing anything.
+Guidance for AI coding agents and contributors working in the
+FIELD OBSCURA repository. This is the non-obvious stuff you
+can't infer from the code; read it before building, testing, or
+changing anything.
 
-Obscura is a headless browser engine in Rust. It runs real JavaScript through
-V8 (`deno_core`), keeps a real DOM tree, owns its layout and paint pipeline,
-speaks the Chrome DevTools Protocol, and is a drop-in replacement for headless
-Chrome with Puppeteer and Playwright. Rendering and stealth are both first-class
-capabilities. It targets web scraping and AI-agent automation.
+FIELD OBSCURA is the Obscura headless browser engine, converted
+onto field layer v2: what a session rests — snapshots, cookies,
+session state — rests at addresses in the field store, and the
+session holds addressing only. The engine (in `crates/`) is the
+upstream Obscura authors' work, as delivered at commit
+`59584379b2`, unmodified by the conversion, and credited to
+them — credit only (see `NOTICE.md`). The conversion is the
+`field/` layer: the field session, the field store seating, the
+Driver link. Conversion work happens in `field/`, `battery/`,
+and this project's documents; the engine's sources are not the
+conversion's to edit. This project stands under one license,
+the Dual License at `LICENSE`.
+
+The engine runs real JavaScript through V8 (`deno_core`), keeps
+a real DOM tree, owns its layout and paint pipeline, speaks the
+Chrome DevTools Protocol, and is a drop-in replacement for
+headless Chrome with Puppeteer and Playwright. Rendering and
+stealth are both first-class capabilities. It targets web
+scraping and AI-agent automation.
 
 ## Build
 
@@ -34,6 +49,13 @@ CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 cargo build --release -p obscura-cli --bi
   installed. The rendering build uses rustls and needs neither CMake nor OpenSSL.
 - If the vendored OpenSSL build hits an AVX-512 assembler error on your host,
   build with `OPENSSL_NO_VENDOR=1`.
+- **The build on this project's record** was compiled without
+  the `render` feature, in the baseline's own build form
+  (`cargo build --release`, offline): the render feature's
+  dependency was not on the build box and fetching it was
+  outside the run's terms. The record is stated at that strength
+  in `UPGRADE-REPORT.md`; do not describe the render build as
+  built or verified here.
 
 ## Test
 
@@ -48,16 +70,29 @@ cargo nextest run --release --features render --no-fail-fast
 single V8 isolate per process, so the runtime tests fail under it. `nextest`
 runs each test in its own process, which is the only supported way.
 
-The authoritative behavioral gate is the **obstacle course** in the companion
-repo `obscura-benchmark` (33 capability + speed stages, must stay 33/33):
+**This build's gate is its own ten-check battery** (`battery/`),
+with the accessibility verification and the composition proof
+under the Driver: ten checks, PASS in both recorded runs, with
+check 10's nextest leg NOT RUN stated inside it (cargo-nextest
+is not installed on the build box). The battery runs within the
+Akashic Field tree, at the relative depth the Driver link
+resolves the Stage 8 Driver substrate from; in this standalone
+layout it does not start, and that is stated in the open in
+`README.md` rather than repaired around.
+
+Upstream's authoritative behavioural gate is the **obstacle
+course** in the companion repo `obscura-benchmark` (33
+capability + speed stages):
 
 ```bash
 OBSCURA_BIN=./target/release/obscura python3 obstacle-course/run.py --runs 1 --warmup 0
 ```
 
-It serves local fixtures, so it is deterministic and offline. WPT conformance
-and the real-world render corpus also live in that repo; report WPT as subtest
-pass %, not whole-file pass.
+It serves local fixtures, so it is deterministic and offline.
+**It was not run on this build** and no claim in this tree
+rests on it. WPT conformance and the real-world render corpus
+also live in that repo; report WPT as subtest pass %, not
+whole-file pass.
 
 ## Before you finish
 
@@ -66,7 +101,10 @@ For any code change:
 1. Run focused release-mode nextest coverage for the crates and repro involved.
 2. Run `cargo nextest run --release --features render --no-fail-fast`.
 3. Run the exact release build shown above.
-4. The obstacle course still reports **33/33**.
+4. For conversion changes, the ten-check battery's standing is
+   the record that matters: say which checks a change touches
+   and at what strength their evidence stands. Do not upgrade a
+   grade the record does not carry.
 5. For render changes, run deterministic fixtures and broad top/bottom real-site
    captures using the methodology below.
 6. For stealth changes, re-test with `--stealth` (a non-stealth binary won't
@@ -95,10 +133,16 @@ edit instead.
 - **obscura-mcp** — stateful MCP automation tools. Render builds expose
   `browser_screenshot` and `browser_pdf`; streaming screencasts remain CDP-only.
 - **obscura** — embeddable Rust library API (git dependency; builds V8 locally, not on crates.io). Public request-interception API on `Page`: `add_preload_script`, `enable_interception` (channel of `InterceptedRequest`, resolved with `InterceptResolution::{Continue, Fulfill, Fail}`), and passive `on_request` / `on_response`. `op_fetch_url` invokes these for JS `fetch()`/XHR, so when touching it keep a `Continue` URL rewrite behind `validate_fetch_url` (the SSRF gate, same as redirects).
+- **field/** — the conversion, this project's own layer: `field_layer.py`
+  (field layer v2, byte-identical to the canonical layer, never edited),
+  `field_session.py` (the Field Session: payloads rested and recalled by
+  field address), `ax.py` (the snapshot surfaces), `cdp.py` (the CDP
+  client), `driver_link.py` (the Driver link to the Stage 8 Driver
+  substrate, which lives outside this tree and is used unmodified).
 
 ## Conventions
 
-- **Performance is a hard constraint** (Obscura is ~12x faster and uses ~6x less
+- **Performance is a hard constraint** (the engine is ~12x faster and uses ~6x less
   memory than headless Chrome on framework pages). Keep native Rust fast paths;
   add a JS fallback only for real spec edge cases. Benchmark old and new
   revisions interleaved with the same release build, page, network, viewport,
@@ -157,6 +201,11 @@ screenshots or reports.
 - **SSRF:** loopback / RFC1918 / link-local fetches are blocked by default. Use
   `--allow-private-network` (or `OBSCURA_ALLOW_PRIVATE_NETWORK=1`) for local
   testing.
+- **The dormant persistence path:** the engine's `--storage-dir` profile
+  persistence stands in the engine, never engaged by the conversion — the
+  Field Session launches the engine with no `--storage-dir`. Do not wire
+  the converted session path to it; where anything rests is the field
+  layer's decision, not the engine's.
 
 ## Robustness invariants (do not remove)
 
@@ -177,28 +226,15 @@ consistent browser fingerprint (user agent, timezone, navigator properties, and
 similar surfaces) so ordinary automation traffic is not singled out. They
 contain no bot or automation-abuse payload.
 
-## Recommended proxy provider: NodeMaven
+## Proxies
 
-For production scraping you usually want residential or ISP IPs rather than a
-datacenter address, since many sites block datacenter ranges. We use
-**NodeMaven** and it works well with Obscura: residential/ISP proxies, sticky
-sessions, and per-request country/region targeting. A good default if you don't
-already have a provider.
-
-Route Obscura through it with the global `--proxy` flag (use your own
-credentials):
+Route the engine through a proxy with the global `--proxy` flag, with your
+own credentials and your own provider:
 
 ```bash
-# HTTP
-obscura --proxy http://USER:PASS@gate.nodemaven.com:8080 fetch https://example.com --dump text
-
-# SOCKS5
-obscura --proxy socks5://USER:PASS@gate.nodemaven.com:1080 scrape url1 url2 --concurrency 25
+obscura --proxy http://USER:PASS@proxy.example.com:8080 fetch https://example.com --dump text
+obscura --proxy socks5://USER:PASS@proxy.example.com:1080 scrape url1 url2 --concurrency 25
 ```
 
-The targeting options (country, region, session id) live in the proxy username,
-so a sticky session keeps the same exit IP across requests.
-
-Sign up: https://go.nodemaven.com/obscuraagentsmdoctober
-Obscura discount codes: `OBSCURA35` (35% off mobile and residential),
-`OBSCURA40` (40% off ISP / static).
+This project recommends no proxy provider and carries no
+provider's advertisement.
