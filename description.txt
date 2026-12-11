@@ -1,0 +1,1 @@
+FIELD OBSCURA™ — the field agent browser. The Obscura headless browser for AI agents, torn down and rebuilt on field layer v2: payloads resident in the field store, the process holding addressing only. Stands in its own repo and within the AKASHIC FIELD™ repo. Under the Dual License.

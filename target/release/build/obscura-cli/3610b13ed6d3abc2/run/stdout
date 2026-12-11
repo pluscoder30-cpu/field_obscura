@@ -1,0 +1,6 @@
+cargo:rerun-if-env-changed=OBSCURA_VERSION
+cargo:rerun-if-env-changed=GITHUB_REF_TYPE
+cargo:rerun-if-env-changed=GITHUB_REF_NAME
+cargo:rerun-if-env-changed=GITHUB_REF
+cargo:rerun-if-changed=/home/hatch/workspace/opencode-field/obscura-field/field-obscura/crates/obscura-cli/../../.git_archival.txt
+cargo:rustc-env=OBSCURA_BUILD_VERSION=0.2.8-124-g59584379b2

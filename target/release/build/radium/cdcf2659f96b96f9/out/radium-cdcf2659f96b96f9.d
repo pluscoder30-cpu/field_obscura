@@ -1,0 +1,9 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/radium/cdcf2659f96b96f9/out/radium-cdcf2659f96b96f9.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/macros.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/types.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/radium/cdcf2659f96b96f9/out/libradium-cdcf2659f96b96f9.rlib: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/macros.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/types.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/radium/cdcf2659f96b96f9/out/libradium-cdcf2659f96b96f9.rmeta: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/macros.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/types.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/macros.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/radium-0.7.0/src/types.rs:

@@ -1,0 +1,10 @@
+cargo:rustc-check-cfg=cfg(obscura_external_bootstrap)
+cargo:rerun-if-changed=js/bootstrap.js
+cargo:rerun-if-changed=js/indexed_db.js
+cargo:rerun-if-changed=build.rs
+Creating a snapshot...
+JsRuntimeForSnapshot prepared, took 610.09741ms
+Snapshot size: 2530942, took 333.911859ms
+Snapshot written, took: 70ns
+cargo:rustc-cfg=obscura_external_bootstrap
+cargo:rustc-env=OBSCURA_SNAPSHOT_PATH=/home/hatch/workspace/opencode-field/obscura-field/field-obscura/target/release/build/obscura-js/eeaee3435245209e/out/OBSCURA_SNAPSHOT.bin

@@ -1,0 +1,7 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/tracing-attributes/59a817144aa76a31/out/tracing_attributes-59a817144aa76a31.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/attr.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/expand.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/tracing-attributes/59a817144aa76a31/out/libtracing_attributes-59a817144aa76a31.so: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/attr.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/expand.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/attr.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tracing-attributes-0.1.31/src/expand.rs:

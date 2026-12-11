@@ -1,0 +1,9 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/rand_chacha/471e6c562cad5125/out/rand_chacha-471e6c562cad5125.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/chacha.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/guts.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/rand_chacha/471e6c562cad5125/out/librand_chacha-471e6c562cad5125.rlib: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/chacha.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/guts.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/rand_chacha/471e6c562cad5125/out/librand_chacha-471e6c562cad5125.rmeta: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/chacha.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/guts.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/chacha.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/guts.rs:

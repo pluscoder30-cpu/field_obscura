@@ -1,0 +1,7 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/diplomat/45b665a45b046bc8/out/diplomat-45b665a45b046bc8.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/enum_convert.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/transparent_convert.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/diplomat/45b665a45b046bc8/out/libdiplomat-45b665a45b046bc8.so: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/enum_convert.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/transparent_convert.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/enum_convert.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diplomat-0.16.1/src/transparent_convert.rs:

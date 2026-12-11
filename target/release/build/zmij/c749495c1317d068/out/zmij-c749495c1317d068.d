@@ -1,0 +1,9 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/zmij/c749495c1317d068/out/zmij-c749495c1317d068.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/stdarch_x86.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/traits.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/zmij/c749495c1317d068/out/libzmij-c749495c1317d068.rlib: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/stdarch_x86.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/traits.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/zmij/c749495c1317d068/out/libzmij-c749495c1317d068.rmeta: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/stdarch_x86.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/traits.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/stdarch_x86.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/traits.rs:

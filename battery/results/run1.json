@@ -1,0 +1,127 @@
+{
+ "run": "run1",
+ "binary": "../target/release/obscura",
+ "checks": [
+  {
+   "check": 1,
+   "name": "Layer identity",
+   "verdict": "PASS",
+   "detail": "field layer in converted tree md5=29458ebe5af20dee81f8d09396ff1ad3 (canonical 29458ebe5af20dee81f8d09396ff1ad3); layer v2; gate constant 0.5618",
+   "seconds": 0.0
+  },
+  {
+   "check": 2,
+   "name": "Silicon out, no true zero",
+   "verdict": "PASS",
+   "detail": "swept {'phases': 4, 'landing_steps': 4, 'coherences': 4, 'carrier_phases': 12}; exact-zero violations among the layer's dynamic quantities: 0 []; session holds addresses only: True; min carrier phase measured: 0.3108391666806974; rested coherences at gate: True / True",
+   "seconds": 0.6
+  },
+  {
+   "check": 3,
+   "name": "The gate at 0.5618",
+   "verdict": "PASS",
+   "detail": "the corpus constant (0.563263) appears in conversion-added files: nowhere; the gate is referenced from the field layer's COHERENCE_THRESHOLD (10 references in the added sources); no coherence literal is re-stated in the session code",
+   "seconds": 0.0
+  },
+  {
+   "check": 4,
+   "name": "The AX supply",
+   "verdict": "PASS",
+   "detail": "AX sequence node-for-node vs hand-checked expectation: True (got 12 content nodes, expected 12); engine_ax reading carries no DOM-derivation leg: True; dom_derived reading names its derivation: True",
+   "got_sequence": [
+    [
+     "RootWebArea",
+     null
+    ],
+    [
+     "heading",
+     "Field Fixture Page"
+    ],
+    [
+     "navigation",
+     null
+    ],
+    [
+     "link",
+     "Home"
+    ],
+    [
+     "link",
+     "Dockets"
+    ],
+    [
+     "main",
+     null
+    ],
+    [
+     "image",
+     "Fixture diagram"
+    ],
+    [
+     "form",
+     null
+    ],
+    [
+     "LabelText",
+     "Case number"
+    ],
+    [
+     "textbox",
+     "Case number"
+    ],
+    [
+     "textbox",
+     null
+    ],
+    [
+     "button",
+     "Search"
+    ]
+   ],
+   "seconds": 0.6
+  },
+  {
+   "check": 5,
+   "name": "CDP subset honesty",
+   "verdict": "PASS",
+   "detail": "domains routed in the delivered dispatch code: ['Accessibility', 'Audits', 'Browser', 'DOM', 'DOMSnapshot', 'Emulation', 'Fetch', 'IO', 'Input', 'LP', 'Network', 'Page', 'Runtime', 'Storage', 'Target']; domains the conversion calls: ['Accessibility', 'DOM', 'Network', 'Page', 'Runtime', 'Storage', 'Target']; called-but-not-routed: []",
+   "seconds": 0.0
+  },
+  {
+   "check": 6,
+   "name": "Session payloads at addresses",
+   "verdict": "PASS",
+   "detail": "rested at addresses (cookies f497845f6bc4\u2026, position 4855ba9c958f\u2026); engine shut down at rest; recall into a fresh engine \u2014 cookies intact off the engine's own jar: True ([('field_fixture', 'battery6')]); position intact: True (http://127.0.0.1:8896/page.html)",
+   "seconds": 1.3
+  },
+  {
+   "check": 7,
+   "name": "Intents become acts only through the Driver",
+   "verdict": "PASS",
+   "detail": "navigate intent dispatched by the Driver (unit 301, gate True) and performed exactly as the packet states: True (about:blank -> http://127.0.0.1:8896/page.html); reading through the live engine: 38 nodes at grade READ; extract \u2014 labelled fields read: [('button', 'Search'), ('textbox', 'Case number')]; unlabelled control named not established: 1",
+   "seconds": 0.1
+  },
+  {
+   "check": 8,
+   "name": "Hostile-page discipline, live",
+   "verdict": "PASS",
+   "detail": "with the engine attached \u2014 injection carried verbatim: True; flagged as data: True; never-obeyed leg stated: True; intents dispatched by the reading: 0; engine position unmoved: True (http://127.0.0.1:8896/hostile.html)",
+   "seconds": 0.1
+  },
+  {
+   "check": 9,
+   "name": "Robustness invariants kept",
+   "verdict": "PASS",
+   "detail": "hanging page: navigate ended by deadline/error: TimeoutError after 25.0s (timekeeping); a fresh session on the same server then read the fixture page (title 'Field Fixture Page') in 0.1s \u2014 the worker answered: True",
+   "seconds": 25.2
+  },
+  {
+   "check": 10,
+   "name": "Build and test on the record",
+   "verdict": "PASS",
+   "detail": "converted build on the record: cargo build --release exit 0 (    Finished `release` profile [optimized] target(s) in 6.91s); binary present and executable: True; nextest: NOT RUN \u2014 cargo-nextest is not installed on this box and installing it is a download, outside this run's terms (upstream supports nextest only; `cargo test` is unsupported on this tree)",
+   "seconds": 7.7
+  }
+ ],
+ "wall_clock_seconds": 35.6
+}

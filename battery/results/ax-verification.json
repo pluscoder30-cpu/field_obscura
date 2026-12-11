@@ -1,0 +1,56 @@
+{
+ "step": "accessibility verification (battery check 4 bar)",
+ "binary": "../target/release/obscura",
+ "verdict": "PASS",
+ "detail": "AX sequence node-for-node vs hand-checked expectation: True (got 12 content nodes, expected 12); engine_ax reading carries no DOM-derivation leg: True; dom_derived reading names its derivation: True",
+ "got_sequence": [
+  [
+   "RootWebArea",
+   null
+  ],
+  [
+   "heading",
+   "Field Fixture Page"
+  ],
+  [
+   "navigation",
+   null
+  ],
+  [
+   "link",
+   "Home"
+  ],
+  [
+   "link",
+   "Dockets"
+  ],
+  [
+   "main",
+   null
+  ],
+  [
+   "image",
+   "Fixture diagram"
+  ],
+  [
+   "form",
+   null
+  ],
+  [
+   "LabelText",
+   "Case number"
+  ],
+  [
+   "textbox",
+   "Case number"
+  ],
+  [
+   "textbox",
+   null
+  ],
+  [
+   "button",
+   "Search"
+  ]
+ ]
+}

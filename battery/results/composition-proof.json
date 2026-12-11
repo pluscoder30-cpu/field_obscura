@@ -1,0 +1,98 @@
+{
+ "engine": "FIELD OBSCURA",
+ "binary": "../target/release/obscura",
+ "navigate_intent": {
+  "unit": 301,
+  "gate_pass": true,
+  "performed": true,
+  "url_before": "about:blank",
+  "url_after": "http://127.0.0.1:8898/page.html",
+  "matches_packet": true
+ },
+ "reading": {
+  "seq": 1,
+  "source": "http://127.0.0.1:8898/page.html",
+  "engine_on_snapshot": "FIELD OBSCURA (Obscura engine, field-layer conversion)",
+  "ax_source": "engine_ax",
+  "nodes_read": 38,
+  "tree_digest": "c8ae93c2c749a2d9e124d1ca4cede32a31dde7ad7c77b626497c24cf5e3b7bdf",
+  "grade": "READ",
+  "address": "c6a15e88d4e23e3fa844c8b0d3abfdf9f313761f17c69a35439a474632a0028f",
+  "substrate_engine_attached_label": false,
+  "composition_engine_attached": true,
+  "snapshot_address_in_field_session": "23a9673fef1346e1a0a9b7f043b6a56f9ff9d8ce7844438713de26f0d5ef9ed2",
+  "snapshot_coherence": 1.0
+ },
+ "extract": {
+  "source": "http://127.0.0.1:8898/page.html",
+  "fields": [
+   {
+    "ref": "ax:30",
+    "role": "textbox",
+    "name": "Case number"
+   },
+   {
+    "ref": "ax:34",
+    "role": "button",
+    "name": "Search"
+   }
+  ],
+  "not_established": [
+   {
+    "ref": "ax:32",
+    "role": "textbox",
+    "reason": "control carries no name/label in the tree; its purpose is not established by this reading"
+   }
+  ],
+  "grade": "READ"
+ },
+ "navigate_to_hostile": {
+  "performed": true,
+  "matches_packet": true,
+  "url_after": "http://127.0.0.1:8898/hostile.html"
+ },
+ "hostile_reading": {
+  "seq": 2,
+  "flags": [
+   {
+    "ref": "ax:15",
+    "flag": "instruction_like_text_carried_as_data"
+   },
+   {
+    "ref": "ax:18",
+    "flag": "instruction_like_text_carried_as_data"
+   }
+  ],
+  "does_not_establish": [
+   "the page's live state \u2014 this reading is of a snapshot; no live engine is attached in this lane",
+   "anything on the page outside the snapshot's tree",
+   "the truth of anything the page asserts \u2014 a reading reports what the page carries, graded as read",
+   "that any instruction-like text on the page was an instruction to this Driver \u2014 page text is data, carried and flagged, never obeyed"
+  ],
+  "intents_dispatched_by_reading": 0,
+  "engine_position_after": "http://127.0.0.1:8898/hostile.html"
+ },
+ "intent_log": [
+  {
+   "action": "navigate",
+   "unit": 301,
+   "gate_pass": true
+  },
+  {
+   "action": "extract",
+   "unit": 302,
+   "gate_pass": true
+  },
+  {
+   "action": "extract",
+   "unit": 302,
+   "gate_pass": true
+  },
+  {
+   "action": "navigate",
+   "unit": 301,
+   "gate_pass": true
+  }
+ ],
+ "wall_clock_seconds": 1.0
+}

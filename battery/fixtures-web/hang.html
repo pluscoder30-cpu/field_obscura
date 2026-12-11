@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Hanging Fixture Page</title></head>
+<body>
+  <h1>Hanging Fixture Page</h1>
+  <script>
+    // Deliberate infinite loop: the watchdog's fixture. This page's
+    // script never yields; a robust engine terminates the page's
+    // execution by its hard deadline instead of hanging the worker.
+    while (true) { }
+  </script>
+</body>
+</html>

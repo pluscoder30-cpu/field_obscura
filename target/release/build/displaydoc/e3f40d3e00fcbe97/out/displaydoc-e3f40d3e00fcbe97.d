@@ -1,0 +1,8 @@
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/displaydoc/e3f40d3e00fcbe97/out/displaydoc-e3f40d3e00fcbe97.d: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/attr.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/expand.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/fmt.rs
+
+/home/hatch/workspace/opencode-field/obscura-field/work/target/release/build/displaydoc/e3f40d3e00fcbe97/out/libdisplaydoc-e3f40d3e00fcbe97.so: /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/lib.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/attr.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/expand.rs /home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/fmt.rs
+
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/lib.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/attr.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/expand.rs:
+/home/hatch/workspace/toolchains/rust/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/displaydoc-0.2.6/src/fmt.rs:
