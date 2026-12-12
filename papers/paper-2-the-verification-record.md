@@ -342,3 +342,4 @@ an unrun nextest leg inside a passing check, a recall whose jar
 half is proven on the live road and whose position half is not, a
 gate in a companion repository that was never run. The proof is in
 the registers named throughout. Anyone can go and check them.
+# **SOUL VECTOR TECH — SELF-FUNDED LAB**
